@@ -52,6 +52,26 @@ Guidance for coding agents and contributors working in this repository.
   ./gradlew :face:assembleDebug :face:assembleRelease
   ```
 
+## Chime app
+
+- The app identity is `id.mustofa.app.chime`; the module is Java-only with
+  classic views. Do not add Kotlin, Compose, AndroidX, or background
+  dependencies without an explicit request.
+- Keep the scheduling model: one pending `AlarmManager` exact alarm, re-armed
+  after boot, clock changes, timezone changes, and app updates. Do not add a
+  foreground service, polling loop, wakelock, or notification.
+- Defaults are chime off, sound on, vibration on, and quiet hours 22:00–07:00.
+  Do Not Disturb and silent mode must skip the chime while preserving the
+  hourly schedule. Vibrate mode may still play the alarm-stream sound.
+- Keep next-hour and quiet-window math in `ChimeTimes` with JVM unit tests.
+
+- Test and build:
+
+  ```bash
+  cd chime
+  ./gradlew :app:testDebugUnitTest :app:assembleDebug
+  ```
+
 ## Debloat scripts
 
 - Every action in `debloat/apply.sh` must remain reversible in

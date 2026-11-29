@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.Chime" parent="android:Theme.DeviceDefault.NoActionBar">
+        <item name="android:windowBackground">@color/chime_background</item>
+        <item name="android:colorAccent">@color/chime_accent</item>
+        <item name="android:statusBarColor">@color/chime_background</item>
+        <item name="android:navigationBarColor">@color/chime_background</item>
+        <item name="android:windowLightStatusBar">false</item>
+    </style>
+</resources>

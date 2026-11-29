@@ -41,6 +41,36 @@ jobs:
       - name: Build debug and unsigned release APKs
         run: ./gradlew --console=plain :face:assembleDebug :face:assembleRelease
 
+  chime:
+    name: Test and build hourly chime
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: chime
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v3
+        with:
+          packages: ""
+
+      - name: Install Android SDK components
+        run: sdkmanager "platform-tools" "platforms;android-36" "build-tools;37.0.0"
+
+      - name: Set up Gradle cache
+        uses: gradle/actions/setup-gradle@v4
+
+      - name: Run unit tests and build debug APK
+        run: ./gradlew --console=plain :app:testDebugUnitTest :app:assembleDebug
+
   scripts:
     name: Check utility scripts
     runs-on: ubuntu-latest

@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Hourly chime</string>
+
+    <string name="label_enable">Enable chime</string>
+    <string name="label_sound">Sound</string>
+    <string name="label_vibration">Vibration</string>
+    <string name="label_quiet">Quiet hours</string>
+
+    <string name="quiet_from_value">From %1$s</string>
+    <string name="quiet_to_value">To %1$s</string>
+
+    <string name="action_test">Test chime</string>
+    <string name="test_hint">Hold Test chime to run the full alarm in 10 seconds.</string>
+
+    <string name="next_chime">Next chime: %1$s</string>
+    <string name="next_chime_off">Next chime: off</string>
+    <string name="next_chime_unknown">not scheduled</string>
+
+    <string name="test_scheduled">Test alarm scheduled in 10 seconds</string>
+
+    <string name="footer">DND, silent mode, and quiet hours skip the chime. Sound uses the alarm volume.</string>
+</resources>

@@ -19,6 +19,9 @@ Guidance for coding agents and contributors working in this repository.
 - Run the relevant checks before reporting completion.
 - Keep documentation and commands usable from the directory that contains the
   corresponding README.
+- Document current behavior, commands, and design only. Do not record
+  development history, superseded values, or “previously/now” comparisons in
+  Markdown; keep that in commit messages.
 
 ## Watch face
 
@@ -63,6 +66,8 @@ Guidance for coding agents and contributors working in this repository.
 - Defaults are chime off, sound on, vibration on, and quiet hours 22:00–07:00.
   Do Not Disturb and silent mode must skip the chime while preserving the
   hourly schedule. Vibrate mode may still play the alarm-stream sound.
+- Keep the hourly pattern: two 126 ms beeps at 4097 Hz separated by a 124 ms
+  gap. The 624 ms long gap only separates repeats, so a single chime omits it.
 - Keep next-hour and quiet-window math in `ChimeTimes` with JVM unit tests.
 
 - Test and build:

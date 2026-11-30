@@ -1,8 +1,9 @@
 # Hourly chime
 
-A small Wear OS companion app that plays a short two-beep tone at the top of
-every hour. The Xiaomi Watch 2 firmware has no built-in hourly chime, so this
-standalone app adds one without root, a custom ROM, or the Play Store.
+A small Wear OS companion app that plays the classic digital-watch two-beep
+tone at the top of every hour. The Xiaomi Watch 2 firmware has no built-in
+hourly chime, so this standalone app adds one without root, a custom ROM, or
+the Play Store.
 
 Package: `id.mustofa.app.chime`
 
@@ -80,9 +81,10 @@ day.
   dependencies.
 - The layout keeps generous top and bottom padding and a centered header so
   rows stay clear of the round bezel; the list intentionally scrolls.
-- The chime is a generated 1.85 kHz sine pair with a short fade in and out, not
-  a low system beep. If AudioTrack cannot start, it falls back to the system
-  acknowledgement beep.
+- The chime follows the classic digital-watch hourly pattern: two 126 ms
+  beeps at 4097 Hz separated by a 124 ms gap. The 624 ms long gap only
+  separates repeats, so a single hourly chime ends after the second beep. If
+  AudioTrack cannot start, it falls back to the system acknowledgement beep.
 - `USE_EXACT_ALARM` is declared for a clock-style alarm. If exact scheduling is
   unavailable, the scheduler falls back to `setAndAllowWhileIdle`.
 - Quiet-hour and next-hour calculations live in `ChimeTimes` so they can be

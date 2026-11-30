@@ -7,14 +7,14 @@ package id.mustofa.app.chime;
 final class ChimeTone {
 
     static final int SAMPLE_RATE = 44_100;
-    static final int BEEP_MILLIS = 180;
-    static final int GAP_MILLIS = 140;
+    static final int BEEP_MILLIS = 126;
+    static final int GAP_MILLIS = 124;
     static final int BEEP_COUNT = 2;
-    static final double FREQUENCY_HZ = 1_850.0;
+    static final double FREQUENCY_HZ = 4_097.0;
     static final double AMPLITUDE = 0.35;
 
     /** Extra time for AudioTrack release after the last sample. */
-    static final long TOTAL_MILLIS = 700L;
+    static final long TOTAL_MILLIS = 500L;
 
     private static final int FADE_MILLIS = 5;
 

@@ -34,7 +34,7 @@ final class ChimePlayer {
             vibrate(context);
         }
 
-        if (sound && !playTone()) {
+        if (sound && !playTone(TONE)) {
             playFallbackTone();
         }
 
@@ -45,7 +45,7 @@ final class ChimePlayer {
         }
     }
 
-    private static boolean playTone() {
+    private static boolean playTone(short[] pcm) {
         AudioTrack track = null;
         try {
             int minBuffer = AudioTrack.getMinBufferSize(
@@ -73,9 +73,9 @@ final class ChimePlayer {
             AudioTrack playing = track;
             Thread writer = new Thread(() -> {
                 int offset = 0;
-                while (offset < TONE.length) {
+                while (offset < pcm.length) {
                     int written = playing.write(
-                            TONE, offset, TONE.length - offset, AudioTrack.WRITE_BLOCKING);
+                            pcm, offset, pcm.length - offset, AudioTrack.WRITE_BLOCKING);
                     if (written <= 0) {
                         return;
                     }
@@ -96,7 +96,7 @@ final class ChimePlayer {
         }
     }
 
-    /** Higher-pitched system beep in case AudioTrack cannot start. */
+    /** System acknowledgement beep in case AudioTrack cannot start. */
     private static void playFallbackTone() {
         ToneGenerator generator;
         try {
@@ -105,6 +105,7 @@ final class ChimePlayer {
             Log.w(TAG, "Fallback tone unavailable", unavailable);
             return;
         }
+        Log.i(TAG, "Playing fallback tone");
         generator.startTone(ToneGenerator.TONE_PROP_ACK, ChimeTone.BEEP_MILLIS);
         HANDLER.postDelayed(
                 () -> generator.startTone(ToneGenerator.TONE_PROP_ACK, ChimeTone.BEEP_MILLIS),

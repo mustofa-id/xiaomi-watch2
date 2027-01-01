@@ -12,6 +12,7 @@ Utilities and a custom Watch Face Format project for the Xiaomi Watch 2.
 |---|---|
 | [`watchface/`](watchface/) | **Black**, a minimal WFF v1 analog watch face with a pure-black background, white primary elements, and pale-mint accents. |
 | [`chime/`](chime/) | A battery-friendly Wear OS hourly chime: one exact alarm per hour, sound and vibration, quiet hours, and Do Not Disturb support. |
+| [`qrtile/`](qrtile/) | A Wear OS tile showing one configurable QR code, with an optional center logo and a tap-to-open scanning view. Values and logo are editable in the app or over ADB. |
 | [`debloat/`](debloat/) | Reversible ADB debloating and a standalone Wi-Fi control repair for a Xiaomi Watch 2, without root. |
 
 The projects were tested on a Xiaomi Watch 2 (`axolotlaxie`) running Wear OS 5
@@ -52,6 +53,21 @@ adb install -r app/build/outputs/apk/debug/app-debug.apk
 See [`chime/README.md`](chime/README.md) for quiet hours, Do Not Disturb
 behavior, and verification. It is installed by sideload because the debloat
 list disables the Play Store.
+
+### QR tile
+
+The QR tile stores one value and an optional logo, and renders the code offline:
+
+```bash
+cd qrtile
+./gradlew :app:testDebugUnitTest :app:assembleDebug
+adb install -r app/build/outputs/apk/debug/app-debug.apk
+./tools/push-config.py --value 'https://example.com'
+```
+
+Pass `--logo logo.png` to optimize and push a logo too. Add **QR code** from
+the watch's tile picker. See [`qrtile/README.md`](qrtile/README.md) for logo
+pushing, the scanning view, and QR readability limits.
 
 ### Debloat scripts
 

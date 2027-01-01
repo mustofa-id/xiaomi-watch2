@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">QR tile</string>
+    <string name="tile_label">QR code</string>
+    <string name="tile_description">Show a QR code; tap to scan</string>
+    <string name="tile_empty_message">Set QR value\nOpen app or use ADB</string>
+    <string name="tile_error_message">QR value too long\nOpen app to edit</string>
+
+    <string name="qr_content_description">QR code</string>
+    <string name="display_no_value">No QR value set\nTap to edit</string>
+    <string name="display_too_long">QR value too long\nTap to edit</string>
+    <string name="display_too_dense">QR code is too dense to display\nTap to edit</string>
+
+    <string name="label_value">QR value</string>
+    <string name="hint_value">Text or URL</string>
+    <string name="button_save">Save</string>
+    <string name="button_show_qr">Save &amp; show QR</string>
+    <string name="label_logo">Logo</string>
+    <string name="logo_none">Logo: none</string>
+    <string name="logo_custom">Logo: custom</string>
+    <string name="button_choose_logo">Choose logo</string>
+    <string name="button_remove_logo">Remove logo</string>
+
+    <string name="qr_info_empty">Enter a value to see QR size.</string>
+    <string name="qr_info">QR: %1$d modules, %2$d px/module</string>
+    <string name="qr_info_dense">Dense QR: %1$d modules, %2$d px/module. May be hard to scan.</string>
+    <string name="qr_info_too_dense">QR is too dense for this screen.</string>
+    <string name="qr_info_error">Value is too long for a QR code.</string>
+    <string name="qr_info_error_logo">Value is too long with a logo. Shorten it or remove the logo.</string>
+    <string name="footer">Set long values via ADB. Tap the tile to show the QR; long-press it to edit.</string>
+
+    <string name="value_saved">Saved</string>
+    <string name="value_required">Enter a value first</string>
+    <string name="value_too_long">Value is too long for a QR code</string>
+    <string name="logo_updated">Logo updated</string>
+    <string name="logo_removed">Logo removed</string>
+    <string name="logo_import_failed">Could not import logo</string>
+    <string name="logo_picker_missing">No file picker; push a PNG via ADB</string>
+    <string name="logo_value_too_long">Value is too long when using a logo</string>
+</resources>

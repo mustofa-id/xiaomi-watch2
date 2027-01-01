@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.QrTile" parent="android:Theme.DeviceDefault.NoActionBar">
+        <item name="android:windowBackground">@color/qr_background</item>
+        <item name="android:colorAccent">@color/qr_accent</item>
+        <item name="android:statusBarColor">@color/qr_background</item>
+        <item name="android:navigationBarColor">@color/qr_background</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:textColorPrimary">@color/qr_text</item>
+    </style>
+
+    <style name="Theme.QrTile.Fullscreen" parent="Theme.QrTile">
+        <item name="android:windowFullscreen">true</item>
+    </style>
+</resources>

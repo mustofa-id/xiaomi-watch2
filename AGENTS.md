@@ -5,6 +5,8 @@ Guidance for coding agents and contributors working in this repository.
 ## Repository layout
 
 - `watchface/`: Android resource-only Watch Face Format project.
+- `chime/`: standalone Wear OS hourly chime app.
+- `qrtile/`: standalone Wear OS QR tile app with ADB configuration.
 - `debloat/`: reversible ADB package-management scripts and Wi-Fi control repair.
 - `.github/workflows/ci.yml`: public CI checks.
 
@@ -74,6 +76,42 @@ Guidance for coding agents and contributors working in this repository.
 
   ```bash
   cd chime
+  ./gradlew :app:testDebugUnitTest :app:assembleDebug
+  ```
+
+## QR tile app
+
+- The app identity is `id.mustofa.app.qrtile`; use Java and classic views, no
+  Kotlin plugin, Compose, or Play Services. Dependencies stay limited to Wear
+  Tiles and ZXing Core.
+- Keep it offline: no internet permission, no background service, no polling.
+- Store one QR value in `SharedPreferences` and an optional logo at
+  `getExternalFilesDir(null)/logo.png`.
+- Render the QR into the round display's safe inscribed square with a 4-module
+  quiet zone and integer module pixels. Supply it as an inline RGB_565 tile
+  image; never clip QR modules at the bezel.
+- The tile is green-on-black (`#84C188`). The fullscreen `QrDisplayActivity`
+  starts green-on-black and toggles to standard black-on-white across the whole
+  screen when the QR is tapped.
+- Use error correction M without a logo and H with a logo. Logo width stays at
+  most 10% of the QR width and uses a backing matching the active QR background.
+- Keep the tile resource version tied to the value, logo metadata, display size,
+  and revision so the host cannot show a stale QR after updates.
+- Keep tile taps opening the bright keep-awake `QrDisplayActivity`; a single
+  tap toggles its color style, a long-press opens `QrEditorActivity`, and an
+  empty or invalid QR opens `QrEditorActivity`.
+- Keep the documented ADB `ConfigReceiver` actions working and guard them from
+  non-shell callers on Android 14+.
+  Commands are documented in `qrtile/README.md`.
+- Keep `tools/push-config.py` working for value/logo pushes: send values through
+  `SET_VALUE_B64`, support `--value-file`, and optimize logos to the exact
+  rendered size from `QrGeometry` (or the display's maximum useful size) before
+  pushing. Keep its `--value`, `--logo`, clear, refresh, and `-s` options and
+  document them in `qrtile/README.md`.
+- Test and build:
+
+  ```bash
+  cd qrtile
   ./gradlew :app:testDebugUnitTest :app:assembleDebug
   ```
 
